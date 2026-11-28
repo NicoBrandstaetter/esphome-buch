@@ -1,0 +1,38 @@
+esphome:
+  name: touch
+  friendly_name: Touch
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "HIER-DEINEN-SCHLUESSEL-EINTRAGEN"
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: Touch Fallback Hotspot
+    password: "HIER-DEIN-PASSWORT"
+
+captive_portal:
+
+esp32_touch:
+  setup_mode: false
+
+binary_sensor:
+  - platform: esp32_touch
+    name: "Touch-Taster"
+    pin: GPIO4
+    threshold: 700  # Platzhalter: deinen eigenen Wert eintragen (Projekt 4)
+    filters:
+      - delayed_on: 50ms

@@ -1,0 +1,35 @@
+esphome:
+  name: bewegung
+  friendly_name: Bewegung
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "HIER-DEINEN-SCHLUESSEL-EINTRAGEN"
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: Bewegung Fallback Hotspot
+    password: "HIER-DEIN-PASSWORT"
+
+captive_portal:
+
+binary_sensor:
+  - platform: gpio
+    pin: GPIO13
+    name: "Bewegung"
+    device_class: motion
+    filters:
+      - delayed_off: 30s

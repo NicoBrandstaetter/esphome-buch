@@ -1,0 +1,57 @@
+esphome:
+  name: sensorvergleich
+  friendly_name: Sensorvergleich
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "HIER-DEINEN-SCHLUESSEL-EINTRAGEN"
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: Sensorvergleich Fallback Hotspot
+    password: "HIER-DEIN-PASSWORT"
+
+captive_portal:
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+
+sensor:
+  - platform: sht3xd
+    address: 0x44
+    temperature:
+      name: "SHT3x Temperatur"
+    humidity:
+      name: "SHT3x Feuchte"
+    update_interval: 60s
+
+  - platform: aht10
+    variant: AHT20
+    temperature:
+      name: "AHT20 Temperatur"
+    humidity:
+      name: "AHT20 Feuchte"
+    update_interval: 60s
+
+  - platform: bmp280_i2c
+    address: 0x77
+    temperature:
+      name: "BMP280 Temperatur"
+    pressure:
+      name: "Luftdruck"
+    update_interval: 60s

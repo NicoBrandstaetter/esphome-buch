@@ -1,0 +1,57 @@
+esphome:
+  name: bt-proxy
+  friendly_name: BT-Proxy
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "HIER-DEINEN-SCHLUESSEL-EINTRAGEN"
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: BT-Proxy Fallback Hotspot
+    password: "HIER-DEIN-PASSWORT"
+
+captive_portal:
+
+status_led:
+  pin: GPIO2
+
+esp32_ble_tracker:
+
+bluetooth_proxy:
+  active: true
+
+sensor:
+  - platform: wifi_signal
+    name: "WLAN-Signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Laufzeit"
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP-Adresse"
+  - platform: version
+    name: "ESPHome-Version"
+
+button:
+  - platform: restart
+    name: "Neustart"
+
+binary_sensor:
+  - platform: status
+    name: "Online"

@@ -1,0 +1,45 @@
+esphome:
+  name: luefter
+  friendly_name: Lüfter
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "HIER-DEINEN-SCHLUESSEL-EINTRAGEN"
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: Lüfter Fallback Hotspot
+    password: "HIER-DEIN-PASSWORT"
+
+captive_portal:
+
+switch:
+  - platform: gpio
+    pin: GPIO26
+    name: "Lüfter"
+    id: relais
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.execute: luefter_timer
+    on_turn_off:
+      - script.stop: luefter_timer
+
+script:
+  - id: luefter_timer
+    mode: restart
+    then:
+      - delay: 15min
+      - switch.turn_off: relais

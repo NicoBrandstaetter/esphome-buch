@@ -1,0 +1,41 @@
+esphome:
+  name: raumklima
+  friendly_name: Raumklima
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "HIER-DEINEN-SCHLUESSEL-EINTRAGEN"
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: Raumklima Fallback Hotspot
+    password: "HIER-DEIN-PASSWORT"
+
+captive_portal:
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+
+sensor:
+  - platform: sht3xd
+    address: 0x44
+    temperature:
+      name: "Temperatur"
+    humidity:
+      name: "Luftfeuchte"
+    update_interval: 60s
